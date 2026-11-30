@@ -41,6 +41,7 @@ a.bt.s{background:transparent;color:var(--ac)}
 .b{padding:8px 12px;border-radius:14px;margin:4px 0;max-width:85%;width:fit-content}
 .me{background:var(--ac);color:#fff;margin-left:auto}.ot{background:var(--bd)}
 #ch{max-height:240px;overflow:auto;margin-bottom:8px}
+#lg{max-height:240px;overflow:auto}
 #tt{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:20px;display:none;z-index:9;max-width:90%}
 </style></head><body>
 <div id="app"><p class="mu">Cargando…</p></div><div id="tt"></div>
@@ -202,7 +203,7 @@ function editor(id){rst();logs=[];msgs=[];const ref=db.collection("clients").doc
   sub(ref.collection("msgs").orderBy("t","desc").limit(100).onSnapshot(s=>{msgs=s.docs.map(d=>d.data()).reverse();paintM("p");const l=msgs[msgs.length-1];
    if(l&&l.from==="c"&&l.t>(cur.leidoP||0)){cur.leidoP=Date.now();ref.update({leidoP:cur.leidoP}).catch(()=>{})}},()=>{}));
   draw(ref)}).catch(e=>toast(e.message))}
-function paintLg(){const el=$("#lg");if(el)el.innerHTML=logs.map(l=>`<div class="row" style="justify-content:space-between;margin:2px 0"><span class="mu">${new Date(l.t).toLocaleDateString("es-AR")} · ${esc(l.n)}: ${esc(l.kg||"-")} kg × ${esc(l.reps||"-")}</span><button class="x" data-dl="${esc(l.id)}" style="padding:2px 10px;margin:0" aria-label="Borrar registro">🗑</button></div>`).join("")||'<div class="mu">Todavía no cargó pesos.</div>'}
+function paintLg(){const el=$("#lg");if(!el)return;el.innerHTML=logs.map(l=>`<div class="row" style="justify-content:space-between;margin:2px 0"><span class="mu">${new Date(l.t).toLocaleDateString("es-AR")} · ${esc(l.n)}: ${esc(l.kg||"-")} kg × ${esc(l.reps||"-")}</span><button class="x" data-dl="${esc(l.id)}" style="padding:2px 10px;margin:0" aria-label="Borrar registro">🗑</button></div>`).join("")||'<div class="mu">Todavía no cargó pesos.</div>';el.scrollTop=el.scrollHeight}
 function paintM(me){const el=$("#ch");if(!el)return;el.innerHTML=msgs.map(m=>`<div class="b ${m.from===me?"me":"ot"}">${esc(m.tx)}</div>`).join("");el.scrollTop=el.scrollHeight}
 const save=ref=>{const{visto,ultMsgC,leidoP,ultCons,...r}=cur;cur.prof=cur.prof||auth.currentUser.uid;cur.profNombre=cur.profNombre||PN;
  return ref.set({...r,prof:cur.prof,profNombre:cur.profNombre,upd:Date.now()},{merge:true})};
