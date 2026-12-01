@@ -1,1 +1,1046 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#00a2e8" />
+  <title>Blue Horse Gym 2</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #181b22;
+      --surface-2: #222733;
+      --accent: #00a2e8;
+      --accent-dark: #0077aa;
+      --text: #f3f5f8;
+      --muted: #9aa3b2;
+      --border: #2c3240;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+    }
 
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #00a2e8 0%, #006b9c 100%);
+      color: #ffffff;
+      padding: 16px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      opacity: 0.92;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    .dot.offline {
+      background: #fbbf24;
+    }
+
+    nav.tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    nav.tabs button {
+      background: rgba(0, 0, 0, 0.22);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 10px;
+      padding: 10px 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    nav.tabs button.active {
+      background: #ffffff;
+      color: #00557a;
+      border-color: #ffffff;
+    }
+
+    main {
+      max-width: 860px;
+      margin: 16px auto 0;
+      padding: 0 14px;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+
+    .card h2, .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .days-bar {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .day-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .day-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #09130c;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .exercise-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .exercise-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .exercise-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .exercise-meta {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 3px;
+    }
+
+    .exercise-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .set-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .set-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .set-pill.done {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: var(--success);
+      color: #86efac;
+      font-weight: 700;
+    }
+
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #ffffff;
+      border: 1px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      z-index: 50;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    a.video-link {
+      color: #38bdf8;
+      font-size: 0.84rem;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 520px) {
+      .days-bar {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <h1>Blue Horse Gym 2</h1>
+        <p id="headerSubtitle">Gestión de rutinas y entrenamiento</p>
+      </div>
+      <div class="status-pill" id="syncStatus">
+        <span class="dot" id="syncDot"></span>
+        <span id="syncText">Listo</span>
+      </div>
+    </div>
+
+    <nav class="tabs" aria-label="Secciones principales">
+      <button type="button" class="active" data-tab="entrenar">Entrenar</button>
+      <button type="button" data-tab="rutinas">Rutinas</button>
+      <button type="button" data-tab="admin">Admin y Profes</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- PESTAÑA 1: ENTRENAR -->
+    <section id="tab-entrenar" class="panel active">
+      <div class="card">
+        <h2> Sesión de entrenamiento</h2>
+        <div class="field">
+          <label for="trainAlumnoSelect">Alumno</label>
+          <select id="trainAlumnoSelect"></select>
+        </div>
+
+        <label>Elegí el día</label>
+        <div class="days-bar" id="trainDaysBar"></div>
+
+        <div class="list-row" style="margin-top: 8px;">
+          <div>
+            <strong id="trainDayTitle">Día 1</strong>
+            <div class="muted" id="trainDaySubtitle">Sin ejercicios cargados</div>
+          </div>
+          <button type="button" class="btn btn-success btn-sm" id="btnGuardarSesion">Guardar sesión</button>
+        </div>
+      </div>
+
+      <div id="trainExercisesList"></div>
+    </section>
+
+    <!-- PESTAÑA 2: RUTINAS -->
+    <section id="tab-rutinas" class="panel">
+      <div class="card">
+        <h2>Armar rutina por día</h2>
+
+        <div class="field">
+          <label for="routineAlumnoSelect">Alumno</label>
+          <select id="routineAlumnoSelect"></select>
+        </div>
+
+        <label>Seleccioná el día (Día 1 al Día 6)</label>
+        <div class="days-bar" id="routineDaysBar"></div>
+
+        <div class="field">
+          <label for="routineDayNameInput">Nombre del día / rutina</label>
+          <input type="text" id="routineDayNameInput" placeholder="Ej: Día 1 - Piernas Torso" />
+        </div>
+
+        <div class="field">
+          <label for="copyFromAlumnoSelect">Copiar este día desde otro alumno</label>
+          <div class="row-2">
+            <select id="copyFromAlumnoSelect"></select>
+            <button type="button" class="btn btn-secondary" id="btnCopiarRutina">Copiar rutina</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 id="formEjercicioTitulo">Agregar ejercicio a la rutina</h3>
+
+        <div class="field">
+          <label for="ejNombre">Nombre del ejercicio</label>
+          <input type="text" id="ejNombre" placeholder="Ej: Prensa 45° / Máquina de Pecho" />
+        </div>
+
+        <div class="row-3 field">
+          <div>
+            <label for="ejSeries">Series</label>
+            <input type="number" id="ejSeries" min="1" max="12" value="3" />
+          </div>
+          <div>
+            <label for="ejReps">Reps</label>
+            <input type="text" id="ejReps" value="8-12" />
+          </div>
+          <div>
+            <label for="ejDescanso">Descanso</label>
+            <input type="text" id="ejDescanso" value="90s" />
+          </div>
+        </div>
+
+        <div class="row-2 field">
+          <div>
+            <label for="ejEsfuerzo">Esfuerzo / RIR (opcional)</label>
+            <input type="text" id="ejEsfuerzo" placeholder="Ej: RIR 1-2" />
+          </div>
+          <div>
+            <label for="ejVideo">Enlace de video (opcional)</label>
+            <input type="url" id="ejVideo" placeholder="https://youtube.com/..." />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <button type="button" class="btn btn-primary btn-full" id="btnGuardarEjercicio">Agregar ejercicio</button>
+          <button type="button" class="btn btn-secondary btn-full" id="btnCancelarEdicion" style="display: none;">Cancelar edición</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Ejercicios del día</h3>
+        <div id="routineExercisesList"></div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 3: ADMIN Y PROFES -->
+    <section id="tab-admin" class="panel">
+      <div class="card">
+        <h2>Alumnos</h2>
+        <div class="row-2 field">
+          <input type="text" id="nuevoAlumnoNombre" placeholder="Nombre y apellido del alumno" />
+          <button type="button" class="btn btn-primary" id="btnAgregarAlumno">Agregar alumno</button>
+        </div>
+        <div id="alumnosAdminList"></div>
+      </div>
+
+      <div class="card">
+        <h2>Profes / Coaches</h2>
+        <div class="row-2 field">
+          <input type="text" id="nuevoProfeNombre" placeholder="Nombre del profe (Ej: Lucas)" />
+          <button type="button" class="btn btn-primary" id="btnAgregarProfe">Agregar profe</button>
+        </div>
+        <div id="profesAdminList"></div>
+      </div>
+
+      <div class="card">
+        <h2>Actividad reciente</h2>
+        <p class="muted">Registro local y respaldo en el navegador (<code>bh2_logs</code>).</p>
+        <div id="logsList"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Firebase SDK (opcional: funciona sin fallar si no hay configuración cargada) -->
+  <script type="module">
+    const STORAGE_KEYS = {
+      state: "bh2:state_v2",
+      logs: "bh2_logs"
+    };
+
+    const DEFAULT_STATE = {
+      alumnos: [
+        { id: "alu-1", nombre: "Alumno Demo 1" },
+        { id: "alu-2", nombre: "Alumno Demo 2" }
+      ],
+      profes: [
+        { id: "prof-1", nombre: "Guillermo Gori (Admin)" }
+      ],
+      rutinas: {
+        "alu-2": {
+          1: {
+            nombre: "Día 1 - Piernas Torso",
+            ejercicios: [
+              { id: "ej-1", nombre: "Prensa 45°", series: 3, reps: "8-12", descanso: "90s", esfuerzo: "RIR 1", video: "" },
+              { id: "ej-2", nombre: "Extensión de Cuádriceps", series: 3, reps: "8-12", descanso: "90s", esfuerzo: "RIR 1", video: "" },
+              { id: "ej-3", nombre: "Curl Femorales Sentado", series: 3, reps: "8-12", descanso: "90s", esfuerzo: "RIR 1", video: "" }
+            ]
+          }
+        }
+      },
+      sesionCompletada: {},
+      selectedAlumnoId: "alu-2",
+      selectedDay: 1,
+      editingExerciseId: null
+    };
+
+    function loadLogs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.logs);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function addLog(mensaje) {
+      const logs = loadLogs();
+      logs.unshift({
+        id: Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+        texto: mensaje,
+        fecha: new Date().toLocaleString("es-AR")
+      });
+      localStorage.setItem(STORAGE_KEYS.logs, JSON.stringify(logs.slice(0, 30)));
+      renderLogs();
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.state);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          alumnos: Array.isArray(parsed.alumnos) && parsed.alumnos.length ? parsed.alumnos : structuredClone(DEFAULT_STATE.alumnos),
+          profes: Array.isArray(parsed.profes) && parsed.profes.length ? parsed.profes : structuredClone(DEFAULT_STATE.profes),
+          rutinas: parsed.rutinas || {},
+          sesionCompletada: parsed.sesionCompletada || {}
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    let state = loadState();
+
+    function saveState(logMessage = "") {
+      localStorage.setItem(STORAGE_KEYS.state, JSON.stringify(state));
+      if (logMessage) addLog(logMessage);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function ensureDayData(alumnoId, dayNum) {
+      if (!state.rutinas[alumnoId]) state.rutinas[alumnoId] = {};
+      if (!state.rutinas[alumnoId][dayNum]) {
+        state.rutinas[alumnoId][dayNum] = {
+          nombre: `Día ${dayNum}`,
+          ejercicios: []
+        };
+      }
+      return state.rutinas[alumnoId][dayNum];
+    }
+
+    // Navegación por pestañas
+    document.querySelectorAll("nav.tabs button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll("nav.tabs button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        document.getElementById(`tab-${target}`).classList.add("active");
+        renderAll();
+      });
+    });
+
+    function renderDaysBar(containerId, onSelect) {
+      const bar = document.getElementById(containerId);
+      bar.innerHTML = "";
+      for (let d = 1; d <= 6; d++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "day-btn" + (state.selectedDay === d ? " active" : "");
+        btn.textContent = `Día ${d}`;
+        btn.addEventListener("click", () => {
+          state.selectedDay = d;
+          state.editingExerciseId = null;
+          resetExerciseForm();
+          saveState();
+          renderAll();
+          if (typeof onSelect === "function") onSelect(d);
+        });
+        bar.appendChild(btn);
+      }
+    }
+
+    function renderAlumnoSelects() {
+      const selects = [
+        document.getElementById("trainAlumnoSelect"),
+        document.getElementById("routineAlumnoSelect"),
+        document.getElementById("copyFromAlumnoSelect")
+      ];
+
+      selects.forEach((sel, idx) => {
+        sel.innerHTML = "";
+        state.alumnos.forEach((a) => {
+          const opt = document.createElement("option");
+          opt.value = a.id;
+          opt.textContent = a.nombre;
+          if (idx < 2 && a.id === state.selectedAlumnoId) opt.selected = true;
+          sel.appendChild(opt);
+        });
+      });
+
+      const copySel = document.getElementById("copyFromAlumnoSelect");
+      const other = state.alumnos.find((a) => a.id !== state.selectedAlumnoId);
+      if (other) copySel.value = other.id;
+    }
+
+    function resetExerciseForm() {
+      state.editingExerciseId = null;
+      document.getElementById("formEjercicioTitulo").textContent = "Agregar ejercicio a la rutina";
+      document.getElementById("btnGuardarEjercicio").textContent = "Agregar ejercicio";
+      document.getElementById("btnCancelarEdicion").style.display = "none";
+      document.getElementById("ejNombre").value = "";
+      document.getElementById("ejSeries").value = "3";
+      document.getElementById("ejReps").value = "8-12";
+      document.getElementById("ejDescanso").value = "90s";
+      document.getElementById("ejEsfuerzo").value = "";
+      document.getElementById("ejVideo").value = "";
+    }
+
+    function startEditExercise(ejId) {
+      const dayData = ensureDayData(state.selectedAlumnoId, state.selectedDay);
+      const ej = dayData.ejercicios.find((item) => item.id === ejId);
+      if (!ej) return;
+
+      state.editingExerciseId = ej.id;
+      document.getElementById("formEjercicioTitulo").textContent = "Editar ejercicio";
+      document.getElementById("btnGuardarEjercicio").textContent = "Guardar cambios";
+      document.getElementById("btnCancelarEdicion").style.display = "inline-flex";
+
+      document.getElementById("ejNombre").value = ej.nombre;
+      document.getElementById("ejSeries").value = ej.series;
+      document.getElementById("ejReps").value = ej.reps;
+      document.getElementById("ejDescanso").value = ej.descanso;
+      document.getElementById("ejEsfuerzo").value = ej.esfuerzo || "";
+      document.getElementById("ejVideo").value = ej.video || "";
+      document.getElementById("ejNombre").focus();
+    }
+
+    function renderRutinasTab() {
+      renderDaysBar("routineDaysBar");
+      const dayData = ensureDayData(state.selectedAlumnoId, state.selectedDay);
+      document.getElementById("routineDayNameInput").value = dayData.nombre;
+
+      const listEl = document.getElementById("routineExercisesList");
+      listEl.innerHTML = "";
+
+      if (!dayData.ejercicios.length) {
+        listEl.innerHTML = `<p class="muted">Todavía no hay ejercicios cargados en ${dayData.nombre}.</p>`;
+        return;
+      }
+
+      dayData.ejercicios.forEach((ej, index) => {
+        const box = document.createElement("div");
+        box.className = "exercise-item";
+
+        const extra = [
+          `${ej.series} series`,
+          `${ej.reps}`,
+          `${ej.descanso}`,
+          ej.esfuerzo ? `${ej.esfuerzo}` : ""
+        ].filter(Boolean).join(" · ");
+
+        box.innerHTML = `
+          <div class="exercise-top">
+            <div>
+              <div class="exercise-title">${index + 1}. ${escapeHtml(ej.nombre)}</div>
+              <div class="exercise-meta">${escapeHtml(extra)}</div>
+              ${ej.video ? `<a class="video-link" href="${escapeAttr(ej.video)}" target="_blank" rel="noopener">Ver video de referencia</a>` : ""}
+            </div>
+          </div>
+          <div class="exercise-actions">
+            <button type="button" class="btn btn-secondary btn-sm" data-move="up" data-id="${ej.id}" ${index === 0 ? "disabled" : ""}>↑ Subir</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-move="down" data-id="${ej.id}" ${index === dayData.ejercicios.length - 1 ? "disabled" : ""}>↓ Bajar</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-edit="${ej.id}">Editar</button>
+            <button type="button" class="btn btn-danger btn-sm" data-del="${ej.id}">Eliminar</button>
+          </div>
+        `;
+        listEl.appendChild(box);
+      });
+
+      listEl.querySelectorAll("[data-edit]").forEach((btn) => {
+        btn.addEventListener("click", () => startEditExercise(btn.dataset.edit));
+      });
+
+      listEl.querySelectorAll("[data-del]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetEj = dayData.ejercicios.find((x) => x.id === btn.dataset.del);
+          dayData.ejercicios = dayData.ejercicios.filter((x) => x.id !== btn.dataset.del);
+          if (state.editingExerciseId === btn.dataset.del) resetExerciseForm();
+          saveState(`Eliminó "${targetEj ? targetEj.nombre : "ejercicio"}" del Día ${state.selectedDay}`);
+          showToast("Ejercicio eliminado");
+          renderAll();
+        });
+      });
+
+      listEl.querySelectorAll("[data-move]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = dayData.ejercicios.findIndex((x) => x.id === btn.dataset.id);
+          if (idx < 0) return;
+          const dir = btn.dataset.move === "up" ? -1 : 1;
+          const newIdx = idx + dir;
+          if (newIdx < 0 || newIdx >= dayData.ejercicios.length) return;
+          const [moved] = dayData.ejercicios.splice(idx, 1);
+          dayData.ejercicios.splice(newIdx, 0, moved);
+          saveState(`Reordenó ejercicios en Día ${state.selectedDay}`);
+          renderRutinasTab();
+        });
+      });
+    }
+
+    function renderEntrenarTab() {
+      renderDaysBar("trainDaysBar");
+      const dayData = ensureDayData(state.selectedAlumnoId, state.selectedDay);
+      document.getElementById("trainDayTitle").textContent = dayData.nombre || `Día ${state.selectedDay}`;
+      document.getElementById("trainDaySubtitle").textContent = `${dayData.ejercicios.length} ejercicio(s) programado(s)`;
+
+      const sessionKey = `${state.selectedAlumnoId}:${state.selectedDay}`;
+      if (!state.sesionCompletada[sessionKey]) state.sesionCompletada[sessionKey] = {};
+
+      const container = document.getElementById("trainExercisesList");
+      container.innerHTML = "";
+
+      if (!dayData.ejercicios.length) {
+        container.innerHTML = `<div class="card"><p class="muted">No hay ejercicios cargados en este día. Podés armarlos desde la pestaña <strong>Rutinas</strong>.</p></div>`;
+        return;
+      }
+
+      dayData.ejercicios.forEach((ej, idx) => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const totalSeries = Math.max(1, Number(ej.series) || 3);
+        const doneMap = state.sesionCompletada[sessionKey][ej.id] || {};
+
+        let pillsHtml = `<div class="set-pills">`;
+        for (let s = 1; s <= totalSeries; s++) {
+          const isDone = Boolean(doneMap[s]);
+          pillsHtml += `<button type="button" class="set-pill ${isDone ? "done" : ""}" data-ej="${ej.id}" data-set="${s}">${isDone ? "✓ " : ""}Serie ${s}</button>`;
+        }
+        pillsHtml += `</div>`;
+
+        card.innerHTML = `
+          <div class="exercise-title">${idx + 1}. ${escapeHtml(ej.nombre)}</div>
+          <div class="exercise-meta">${totalSeries} series · ${escapeHtml(ej.reps)} reps · Descanso ${escapeHtml(ej.descanso)}${ej.esfuerzo ? ` · ${escapeHtml(ej.esfuerzo)}` : ""}</div>
+          ${ej.video ? `<a class="video-link" href="${escapeAttr(ej.video)}" target="_blank" rel="noopener">Ver video</a>` : ""}
+          ${pillsHtml}
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll(".set-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const ejId = pill.dataset.ej;
+          const setNum = pill.dataset.set;
+          const current = Boolean(state.sesionCompletada[sessionKey][ejId]?.[setNum]);
+          if (!state.sesionCompletada[sessionKey][ejId]) state.sesionCompletada[sessionKey][ejId] = {};
+          state.sesionCompletada[sessionKey][ejId][setNum] = !current;
+          saveState();
+          renderEntrenarTab();
+        });
+      });
+    }
+
+    function renderAdminTab() {
+      const alumnosEl = document.getElementById("alumnosAdminList");
+      alumnosEl.innerHTML = "";
+      state.alumnos.forEach((a) => {
+        const row = document.createElement("div");
+        row.className = "list-row";
+        row.innerHTML = `
+          <span>${escapeHtml(a.nombre)}</span>
+          ${state.alumnos.length > 1 ? `<button type="button" class="btn btn-danger btn-sm" data-del-alu="${a.id}">Quitar</button>` : `<span class="muted">Principal</span>`}
+        `;
+        alumnosEl.appendChild(row);
+      });
+
+      alumnosEl.querySelectorAll("[data-del-alu]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.delAlu;
+          state.alumnos = state.alumnos.filter((x) => x.id !== id);
+          if (state.selectedAlumnoId === id) {
+            state.selectedAlumnoId = state.alumnos[0]?.id || "";
+          }
+          saveState("Quitó un alumno");
+          renderAll();
+        });
+      });
+
+      const profesEl = document.getElementById("profesAdminList");
+      profesEl.innerHTML = "";
+      state.profes.forEach((p) => {
+        const row = document.createElement("div");
+        row.className = "list-row";
+        row.innerHTML = `
+          <span>${escapeHtml(p.nombre)}</span>
+          ${state.profes.length > 1 ? `<button type="button" class="btn btn-danger btn-sm" data-del-prof="${p.id}">Quitar</button>` : `<span class="muted">Admin</span>`}
+        `;
+        profesEl.appendChild(row);
+      });
+
+      profesEl.querySelectorAll("[data-del-prof]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.profes = state.profes.filter((x) => x.id !== btn.dataset.delProf);
+          saveState("Actualizó lista de profes");
+          renderAdminTab();
+        });
+      });
+
+      renderLogs();
+    }
+
+    function renderLogs() {
+      const logsEl = document.getElementById("logsList");
+      if (!logsEl) return;
+      const logs = loadLogs();
+      if (!logs.length) {
+        logsEl.innerHTML = `<p class="muted">Sin movimientos registrados todavía.</p>`;
+        return;
+      }
+      logsEl.innerHTML = logs.slice(0, 10).map((item) => `
+        <div class="list-row">
+          <span>${escapeHtml(item.texto)}</span>
+          <span class="muted" style="white-space:nowrap;">${escapeHtml(item.fecha)}</span>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function escapeAttr(url) {
+      const trimmed = String(url || "").trim();
+      if (/^https?:\/\//i.test(trimmed)) return escapeHtml(trimmed);
+      return "#";
+    }
+
+    function renderAll() {
+      renderAlumnoSelects();
+      renderEntrenarTab();
+      renderRutinasTab();
+      renderAdminTab();
+    }
+
+    // Eventos de selección y edición
+    document.getElementById("trainAlumnoSelect").addEventListener("change", (e) => {
+      state.selectedAlumnoId = e.target.value;
+      resetExerciseForm();
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("routineAlumnoSelect").addEventListener("change", (e) => {
+      state.selectedAlumnoId = e.target.value;
+      resetExerciseForm();
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("routineDayNameInput").addEventListener("input", (e) => {
+      const dayData = ensureDayData(state.selectedAlumnoId, state.selectedDay);
+      dayData.nombre = e.target.value;
+      saveState();
+      document.getElementById("trainDayTitle").textContent = dayData.nombre || `Día ${state.selectedDay}`;
+    });
+
+    document.getElementById("btnCopiarRutina").addEventListener("click", () => {
+      const sourceId = document.getElementById("copyFromAlumnoSelect").value;
+      if (!sourceId) return;
+      const sourceDay = ensureDayData(sourceId, state.selectedDay);
+      const targetDay = ensureDayData(state.selectedAlumnoId, state.selectedDay);
+
+      if (!sourceDay.ejercicios.length) {
+        showToast("Ese alumno no tiene ejercicios en este día");
+        return;
+      }
+
+      if (targetDay.ejercicios.length > 0) {
+        const ok = confirm(`El Día ${state.selectedDay} ya tiene ${targetDay.ejercicios.length} ejercicio(s). ¿Querés reemplazarlos por la rutina copiada?`);
+        if (!ok) return;
+      }
+
+      targetDay.nombre = sourceDay.nombre;
+      targetDay.ejercicios = sourceDay.ejercicios.map((x) => ({
+        ...x,
+        id: "ej-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6)
+      }));
+
+      const sourceName = state.alumnos.find((a) => a.id === sourceId)?.nombre || "otro alumno";
+      saveState(`Copió Día ${state.selectedDay} desde ${sourceName}`);
+      showToast("Rutina copiada");
+      renderAll();
+    });
+
+    document.getElementById("btnGuardarEjercicio").addEventListener("click", () => {
+      const nombre = document.getElementById("ejNombre").value.trim();
+      if (!nombre) {
+        showToast("Escribí el nombre del ejercicio");
+        return;
+      }
+
+      const series = Math.max(1, Number(document.getElementById("ejSeries").value) || 3);
+      const reps = document.getElementById("ejReps").value.trim() || "8-12";
+      const descanso = document.getElementById("ejDescanso").value.trim() || "90s";
+      const esfuerzo = document.getElementById("ejEsfuerzo").value.trim();
+      const video = document.getElementById("ejVideo").value.trim();
+
+      const dayData = ensureDayData(state.selectedAlumnoId, state.selectedDay);
+
+      if (state.editingExerciseId) {
+        const existing = dayData.ejercicios.find((x) => x.id === state.editingExerciseId);
+        if (existing) {
+          existing.nombre = nombre;
+          existing.series = series;
+          existing.reps = reps;
+          existing.descanso = descanso;
+          existing.esfuerzo = esfuerzo;
+          existing.video = video;
+          saveState(`Editó "${nombre}" en Día ${state.selectedDay}`);
+          showToast("Ejercicio actualizado");
+        }
+        resetExerciseForm();
+      } else {
+        dayData.ejercicios.push({
+          id: "ej-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+          nombre,
+          series,
+          reps,
+          descanso,
+          esfuerzo,
+          video
+        });
+        saveState(`Agregó "${nombre}" en Día ${state.selectedDay}`);
+        showToast("Ejercicio agregado");
+        document.getElementById("ejNombre").value = "";
+        document.getElementById("ejEsfuerzo").value = "";
+        document.getElementById("ejVideo").value = "";
+      }
+
+      renderAll();
+    });
+
+    document.getElementById("btnCancelarEdicion").addEventListener("click", () => {
+      resetExerciseForm();
+      showToast("Edición cancelada");
+    });
+
+    document.getElementById("btnGuardarSesion").addEventListener("click", () => {
+      const alumnoNombre = state.alumnos.find((a) => a.id === state.selectedAlumnoId)?.nombre || "Alumno";
+      saveState(`Guardó sesión de ${alumnoNombre} (Día ${state.selectedDay})`);
+      showToast("Sesión guardada");
+    });
+
+    document.getElementById("btnAgregarAlumno").addEventListener("click", () => {
+      const input = document.getElementById("nuevoAlumnoNombre");
+      const nombre = input.value.trim();
+      if (!nombre) return;
+      const nuevo = { id: "alu-" + Date.now(), nombre };
+      state.alumnos.push(nuevo);
+      state.selectedAlumnoId = nuevo.id;
+      input.value = "";
+      saveState(`Agregó alumno "${nombre}"`);
+      showToast("Alumno agregado");
+      renderAll();
+    });
+
+    document.getElementById("btnAgregarProfe").addEventListener("click", () => {
+      const input = document.getElementById("nuevoProfeNombre");
+      const nombre = input.value.trim();
+      if (!nombre) return;
+      state.profes.push({ id: "prof-" + Date.now(), nombre });
+      input.value = "";
+      saveState(`Agregó profe "${nombre}"`);
+      showToast("Profe agregado");
+      renderAdminTab();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
