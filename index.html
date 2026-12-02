@@ -4,7 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#00a2e8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Blue Horse Gym 2" />
   <title>Blue Horse Gym 2</title>
+  <link id="appIcon" rel="icon" type="image/jpeg" href="logo-gym.jpg" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="logo-gym.jpg" />
   <style>
     :root {
       --bg: #0f1115;
@@ -30,17 +35,17 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
-      padding-bottom: 48px;
+      padding-bottom: 56px;
     }
 
     header {
-      background: linear-gradient(135deg, #00a2e8 0%, #006b9c 100%);
+      background: linear-gradient(135deg, #00a2e8 0%, #005b85 100%);
       color: #ffffff;
-      padding: 16px 18px;
+      padding: 14px 16px;
       position: sticky;
       top: 0;
       z-index: 20;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
     }
 
     .header-top {
@@ -51,40 +56,57 @@
       flex-wrap: wrap;
     }
 
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .gym-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: #0f1115;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+    }
+
+    .gym-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .brand h1 {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 800;
       letter-spacing: 0.2px;
     }
 
     .brand p {
       margin: 2px 0 0;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       opacity: 0.92;
     }
 
-    .status-pill {
+    .role-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(15, 17, 21, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       padding: 5px 10px;
       border-radius: 999px;
       font-size: 0.78rem;
-      font-weight: 600;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #4ade80;
-    }
-
-    .dot.offline {
-      background: #fbbf24;
+      font-weight: 700;
+      color: #ffffff;
     }
 
     nav.tabs {
@@ -95,12 +117,12 @@
     }
 
     nav.tabs button {
-      background: rgba(0, 0, 0, 0.22);
+      background: rgba(0, 0, 0, 0.25);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 10px;
       padding: 10px 8px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
       transition: 0.15s ease;
@@ -114,7 +136,7 @@
 
     main {
       max-width: 860px;
-      margin: 16px auto 0;
+      margin: 14px auto 0;
       padding: 0 14px;
     }
 
@@ -136,17 +158,17 @@
 
     .card h2, .card h3 {
       margin: 0 0 10px;
-      font-size: 1.05rem;
+      font-size: 1.04rem;
     }
 
     .muted {
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     label {
       display: block;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
       color: #cbd5e1;
       margin-bottom: 5px;
@@ -159,7 +181,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       outline: none;
     }
 
@@ -215,7 +237,7 @@
       border: none;
       border-radius: 10px;
       padding: 10px 14px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
       transition: 0.15s ease;
@@ -247,13 +269,44 @@
 
     .btn-success {
       background: var(--success);
-      color: #09130c;
+      color: #07130b;
     }
 
     .btn-sm {
       padding: 6px 10px;
       font-size: 0.8rem;
       border-radius: 8px;
+    }
+
+    .alert-box {
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .alert-box.monthly {
+      border-color: rgba(0, 162, 232, 0.65);
+      background: rgba(0, 162, 232, 0.12);
+    }
+
+    .alert-box.inactive {
+      border-color: rgba(239, 68, 68, 0.75);
+      background: rgba(239, 68, 68, 0.13);
+    }
+
+    .alert-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    .alert-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
     }
 
     .exercise-item {
@@ -264,11 +317,26 @@
       margin-bottom: 10px;
     }
 
-    .exercise-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
+    .badge-type {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .badge-fuerza {
+      background: rgba(0, 162, 232, 0.2);
+      color: #7dd3fc;
+      border: 1px solid rgba(0, 162, 232, 0.45);
+    }
+
+    .badge-aerobico {
+      background: rgba(34, 197, 94, 0.2);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.45);
     }
 
     .exercise-title {
@@ -293,20 +361,21 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 8px;
+      margin-top: 9px;
     }
 
     .set-pill {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 5px 9px;
-      font-size: 0.8rem;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      color: var(--text);
       cursor: pointer;
     }
 
     .set-pill.done {
-      background: rgba(34, 197, 94, 0.18);
+      background: rgba(34, 197, 94, 0.2);
       border-color: var(--success);
       color: #86efac;
       font-weight: 700;
@@ -322,6 +391,50 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       margin-bottom: 8px;
+    }
+
+    .logs-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .logs-box {
+      max-height: 138px;
+      overflow-y: auto;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+    }
+
+    .log-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.83rem;
+    }
+
+    .log-line:last-child {
+      border-bottom: none;
+    }
+
+    .log-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .log-date {
+      color: var(--muted);
+      font-size: 0.76rem;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .toast {
@@ -368,28 +481,35 @@
 <body>
   <header>
     <div class="header-top">
-      <div class="brand">
-        <h1>Blue Horse Gym 2</h1>
-        <p id="headerSubtitle">Gestión de rutinas y entrenamiento</p>
+      <div class="brand-wrap">
+        <div class="gym-logo" aria-label="Logo Blue Horse Gym">
+          <img src="logo-gym.jpg" alt="Logo Blue Horse Gym" />
+        </div>
+        <div class="brand">
+          <h1>Blue Horse Gym 2</h1>
+          <p id="headerSubtitle">Gestión de rutinas y entrenamiento</p>
+        </div>
       </div>
-      <div class="status-pill" id="syncStatus">
-        <span class="dot" id="syncDot"></span>
-        <span id="syncText">Listo</span>
+
+      <div class="role-badge" id="activeProfileBadge">
+        <span>Perfil:</span>
+        <span id="activeProfileName">Admin</span>
       </div>
     </div>
 
     <nav class="tabs" aria-label="Secciones principales">
       <button type="button" class="active" data-tab="entrenar">Entrenar</button>
       <button type="button" data-tab="rutinas">Rutinas</button>
-      <button type="button" data-tab="admin">Admin y Profes</button>
+      <button type="button" data-tab="admin" id="tabBtnAdmin">Admin y Profes</button>
     </nav>
   </header>
 
   <main>
-    <!-- PESTAÑA 1: ENTRENAR -->
+    <div id="alertsContainer"></div>
+
     <section id="tab-entrenar" class="panel active">
       <div class="card">
-        <h2> Sesión de entrenamiento</h2>
+        <h2>Sesión de entrenamiento</h2>
         <div class="field">
           <label for="trainAlumnoSelect">Alumno</label>
           <select id="trainAlumnoSelect"></select>
@@ -398,19 +518,21 @@
         <label>Elegí el día</label>
         <div class="days-bar" id="trainDaysBar"></div>
 
-        <div class="list-row" style="margin-top: 8px;">
+        <div class="list-row" style="margin-top: 8px; flex-wrap: wrap;">
           <div>
             <strong id="trainDayTitle">Día 1</strong>
             <div class="muted" id="trainDaySubtitle">Sin ejercicios cargados</div>
           </div>
-          <button type="button" class="btn btn-success btn-sm" id="btnGuardarSesion">Guardar sesión</button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnShareTrainWhatsapp">Enviar WhatsApp</button>
+            <button type="button" class="btn btn-success btn-sm" id="btnGuardarSesion">Guardar sesión</button>
+          </div>
         </div>
       </div>
 
       <div id="trainExercisesList"></div>
     </section>
 
-    <!-- PESTAÑA 2: RUTINAS -->
     <section id="tab-rutinas" class="panel">
       <div class="card">
         <h2>Armar rutina por día</h2>
@@ -428,6 +550,11 @@
           <input type="text" id="routineDayNameInput" placeholder="Ej: Día 1 - Piernas Torso" />
         </div>
 
+        <div class="row-2 field">
+          <button type="button" class="btn btn-success btn-full" id="btnEnviarRutinaWhatsapp">Enviar rutina por WhatsApp</button>
+          <button type="button" class="btn btn-secondary btn-full" id="btnCopiarRutinaTexto">Copiar texto de rutina</button>
+        </div>
+
         <div class="field">
           <label for="copyFromAlumnoSelect">Copiar este día desde otro alumno</label>
           <div class="row-2">
@@ -440,12 +567,21 @@
       <div class="card">
         <h3 id="formEjercicioTitulo">Agregar ejercicio a la rutina</h3>
 
-        <div class="field">
-          <label for="ejNombre">Nombre del ejercicio</label>
-          <input type="text" id="ejNombre" placeholder="Ej: Prensa 45° / Máquina de Pecho" />
+        <div class="row-2 field">
+          <div>
+            <label for="ejTipo">Tipo de ejercicio</label>
+            <select id="ejTipo">
+              <option value="fuerza">Fuerza / Máquina</option>
+              <option value="aerobico">Aeróbico / Cardio</option>
+            </select>
+          </div>
+          <div>
+            <label for="ejNombre">Nombre del ejercicio</label>
+            <input type="text" id="ejNombre" placeholder="Ej: Prensa 45° o Cinta inclinada" />
+          </div>
         </div>
 
-        <div class="row-3 field">
+        <div id="camposFuerza" class="row-3 field">
           <div>
             <label for="ejSeries">Series</label>
             <input type="number" id="ejSeries" min="1" max="12" value="3" />
@@ -460,10 +596,21 @@
           </div>
         </div>
 
+        <div id="camposAerobico" class="row-2 field" style="display: none;">
+          <div>
+            <label for="ejTiempo">Tiempo aeróbico (minutos)</label>
+            <input type="text" id="ejTiempo" value="25 min" placeholder="Ej: 20 min / 30 min" />
+          </div>
+          <div>
+            <label for="ejIntensidadAero">Ritmo / Inclinación (opcional)</label>
+            <input type="text" id="ejIntensidadAero" placeholder="Ej: 5 km/h · Inclinación 4%" />
+          </div>
+        </div>
+
         <div class="row-2 field">
           <div>
-            <label for="ejEsfuerzo">Esfuerzo / RIR (opcional)</label>
-            <input type="text" id="ejEsfuerzo" placeholder="Ej: RIR 1-2" />
+            <label for="ejEsfuerzo">Esfuerzo / Observación (opcional)</label>
+            <input type="text" id="ejEsfuerzo" placeholder="Ej: RIR 1-2 / Sin impacto" />
           </div>
           <div>
             <label for="ejVideo">Enlace de video (opcional)</label>
@@ -483,19 +630,19 @@
       </div>
     </section>
 
-    <!-- PESTAÑA 3: ADMIN Y PROFES -->
     <section id="tab-admin" class="panel">
       <div class="card">
-        <h2>Alumnos</h2>
-        <div class="row-2 field">
-          <input type="text" id="nuevoAlumnoNombre" placeholder="Nombre y apellido del alumno" />
-          <button type="button" class="btn btn-primary" id="btnAgregarAlumno">Agregar alumno</button>
+        <h2>Quién está usando este celular</h2>
+        <p class="muted">Elegí tu perfil (Administrador o Profe) para cargar rutinas y controles desde tu teléfono.</p>
+        <div class="field">
+          <label for="activeUserSelect">Perfil activo</label>
+          <select id="activeUserSelect"></select>
         </div>
-        <div id="alumnosAdminList"></div>
       </div>
 
-      <div class="card">
-        <h2>Profes / Coaches</h2>
+      <div class="card" id="cardGestionProfes">
+        <h2>Profes / Coaches (Control de Administrador)</h2>
+        <p class="muted">Como administrador podés agregar, editar el nombre o quitar profes habilitados.</p>
         <div class="row-2 field">
           <input type="text" id="nuevoProfeNombre" placeholder="Nombre del profe (Ej: Lucas)" />
           <button type="button" class="btn btn-primary" id="btnAgregarProfe">Agregar profe</button>
@@ -504,38 +651,73 @@
       </div>
 
       <div class="card">
-        <h2>Actividad reciente</h2>
-        <p class="muted">Registro local y respaldo en el navegador (<code>bh2_logs</code>).</p>
-        <div id="logsList"></div>
+        <h2>Alumnos y control de seguimiento</h2>
+        <div class="row-2 field">
+          <input type="text" id="nuevoAlumnoNombre" placeholder="Nombre y apellido del alumno" />
+          <input type="tel" id="nuevoAlumnoTel" placeholder="WhatsApp (opcional, ej: 549341...)" />
+        </div>
+        <button type="button" class="btn btn-primary btn-full field" id="btnAgregarAlumno">Agregar alumno</button>
+        <div id="alumnosAdminList"></div>
+      </div>
+
+      <div class="card">
+        <div class="logs-header">
+          <div>
+            <h2 style="margin:0;">Actividad reciente</h2>
+            <span class="muted">Últimos movimientos (máx. 40)</span>
+          </div>
+          <button type="button" class="btn btn-danger btn-sm" id="btnVaciarLogs">Vaciar</button>
+        </div>
+        <div class="logs-box" id="logsList"></div>
       </div>
     </section>
   </main>
 
   <div class="toast" id="toast"></div>
 
-  <!-- Firebase SDK (opcional: funciona sin fallar si no hay configuración cargada) -->
   <script type="module">
     const STORAGE_KEYS = {
-      state: "bh2:state_v2",
+      state: "bh2:state_v3",
       logs: "bh2_logs"
     };
 
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    const nowTs = Date.now();
+
     const DEFAULT_STATE = {
       alumnos: [
-        { id: "alu-1", nombre: "Alumno Demo 1" },
-        { id: "alu-2", nombre: "Alumno Demo 2" }
+        {
+          id: "alu-1",
+          nombre: "Alumno Demo 1",
+          telefono: "",
+          profeId: "admin-1",
+          fechaInicio: nowTs - 10 * DAY_MS,
+          ultimaActividad: nowTs - 2 * DAY_MS,
+          ultimoRecordatorioMensual: 0
+        },
+        {
+          id: "alu-2",
+          nombre: "Alumno Demo 2",
+          telefono: "",
+          profeId: "admin-1",
+          fechaInicio: nowTs - 32 * DAY_MS,
+          ultimaActividad: nowTs - 1 * DAY_MS,
+          ultimoRecordatorioMensual: 0
+        }
       ],
       profes: [
-        { id: "prof-1", nombre: "Guillermo Gori (Admin)" }
+        { id: "admin-1", nombre: "Guillermo Gori", rol: "admin" },
+        { id: "prof-1", nombre: "Profe 1", rol: "profe" }
       ],
+      activeUserId: "admin-1",
       rutinas: {
         "alu-2": {
           1: {
             nombre: "Día 1 - Piernas Torso",
             ejercicios: [
-              { id: "ej-1", nombre: "Prensa 45°", series: 3, reps: "8-12", descanso: "90s", esfuerzo: "RIR 1", video: "" },
-              { id: "ej-2", nombre: "Extensión de Cuádriceps", series: 3, reps: "8-12", descanso: "90s", esfuerzo: "RIR 1", video: "" },
-              { id: "ej-3", nombre: "Curl Femorales Sentado", series: 3, reps: "8-12", descanso: "90s", esfuerzo: "RIR 1", video: "" }
+              { id: "ej-1", tipo: "fuerza", nombre: "Prensa 45°", series: 3, reps: "8-12", descanso: "90s", esfuerzo: "RIR 1", video: "" },
+              { id: "ej-2", tipo: "fuerza", nombre: "Extensión de Cuádriceps", series: 3, reps: "8-12", descanso: "90s", esfuerzo: "RIR 1", video: "" },
+              { id: "ej-3", tipo: "aerobico", nombre: "Cinta inclinada", tiempo: "25 min", intensidad: "5 km/h · Inc. 4%", esfuerzo: "Moderado", video: "" }
             ]
           }
         }
@@ -560,9 +742,10 @@
       logs.unshift({
         id: Date.now() + "-" + Math.random().toString(36).slice(2, 6),
         texto: mensaje,
-        fecha: new Date().toLocaleString("es-AR")
+        fecha: new Date().toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit" }) + " " +
+               new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" })
       });
-      localStorage.setItem(STORAGE_KEYS.logs, JSON.stringify(logs.slice(0, 30)));
+      localStorage.setItem(STORAGE_KEYS.logs, JSON.stringify(logs.slice(0, 40)));
       renderLogs();
     }
 
@@ -586,9 +769,20 @@
 
     let state = loadState();
 
+    function getActiveUser() {
+      return state.profes.find((p) => p.id === state.activeUserId) || state.profes[0];
+    }
+
+    function isAdmin() {
+      return getActiveUser()?.rol === "admin";
+    }
+
     function saveState(logMessage = "") {
       localStorage.setItem(STORAGE_KEYS.state, JSON.stringify(state));
-      if (logMessage) addLog(logMessage);
+      if (logMessage) {
+        const user = getActiveUser();
+        addLog(`${user ? user.nombre + ": " : ""}${logMessage}`);
+      }
     }
 
     function showToast(msg) {
@@ -596,7 +790,14 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
+    }
+
+    function touchAlumnoActivity(alumnoId) {
+      const alu = state.alumnos.find((a) => a.id === alumnoId);
+      if (alu) {
+        alu.ultimaActividad = Date.now();
+      }
     }
 
     function ensureDayData(alumnoId, dayNum) {
@@ -610,7 +811,14 @@
       return state.rutinas[alumnoId][dayNum];
     }
 
-    // Navegación por pestañas
+    function toggleTipoEjercicioCampos() {
+      const tipo = document.getElementById("ejTipo").value;
+      document.getElementById("camposFuerza").style.display = tipo === "fuerza" ? "grid" : "none";
+      document.getElementById("camposAerobico").style.display = tipo === "aerobico" ? "grid" : "none";
+    }
+
+    document.getElementById("ejTipo").addEventListener("change", toggleTipoEjercicioCampos);
+
     document.querySelectorAll("nav.tabs button").forEach((btn) => {
       btn.addEventListener("click", () => {
         const target = btn.dataset.tab;
@@ -622,7 +830,126 @@
       });
     });
 
-    function renderDaysBar(containerId, onSelect) {
+    function buildRoutineShareText(alumno, dayNum) {
+      const dayData = ensureDayData(alumno.id, dayNum);
+      const lines = [
+        `*BLUE HORSE GYM*`,
+        `Alumno: *${alumno.nombre}*`,
+        `Rutina: *${dayData.nombre || `Día ${dayNum}`}*`,
+        ``
+      ];
+
+      if (!dayData.ejercicios.length) {
+        lines.push("Sin ejercicios cargados todavía.");
+      } else {
+        dayData.ejercicios.forEach((ej, i) => {
+          if (ej.tipo === "aerobico") {
+            lines.push(`${i + 1}. *${ej.nombre}* (Aeróbico) — ${ej.tiempo || "20 min"}${ej.intensidad ? ` · ${ej.intensidad}` : ""}${ej.esfuerzo ? ` · ${ej.esfuerzo}` : ""}`);
+          } else {
+            lines.push(`${i + 1}. *${ej.nombre}* — ${ej.series} series x ${ej.reps} reps · Descanso ${ej.descanso}${ej.esfuerzo ? ` · ${ej.esfuerzo}` : ""}`);
+          }
+          if (ej.video) lines.push(`   Video: ${ej.video}`);
+        });
+      }
+
+      return lines.join("\n");
+    }
+
+    function sendWhatsappMessage(phone, text) {
+      const cleanPhone = String(phone || "").replace(/\D/g, "");
+      const encoded = encodeURIComponent(text);
+      const url = cleanPhone
+        ? `https://wa.me/${cleanPhone}?text=${encoded}`
+        : `https://wa.me/?text=${encoded}`;
+      window.open(url, "_blank", "noopener");
+    }
+
+    function renderAlerts() {
+      const container = document.getElementById("alertsContainer");
+      container.innerHTML = "";
+      const now = Date.now();
+
+      state.alumnos.forEach((alu) => {
+        const diasSinUso = Math.floor((now - (alu.ultimaActividad || alu.fechaInicio || now)) / DAY_MS);
+        const diasDesdeInicio = Math.floor((now - (alu.fechaInicio || now)) / DAY_MS);
+        const diasDesdeUltimoMsg = Math.floor((now - (alu.ultimoRecordatorioMensual || 0)) / DAY_MS);
+
+        if (diasSinUso >= 60) {
+          const box = document.createElement("div");
+          box.className = "alert-box inactive";
+          box.innerHTML = `
+            <div class="alert-title">Aviso de baja: ${escapeHtml(alu.nombre)} lleva ${diasSinUso} días sin actividad</div>
+            <div class="muted">La rutina no registra movimientos hace 2 meses o más. Podés contactarlo o darle de baja.</div>
+            <div class="alert-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-wa-baja="${alu.id}">Escribir por WhatsApp</button>
+              <button type="button" class="btn btn-danger btn-sm" data-baja-alu="${alu.id}">Dar de baja alumno</button>
+            </div>
+          `;
+          container.appendChild(box);
+        } else if (diasDesdeInicio >= 30 && diasDesdeUltimoMsg >= 30) {
+          const box = document.createElement("div");
+          box.className = "alert-box monthly";
+          box.innerHTML = `
+            <div class="alert-title">Control mensual: ${escapeHtml(alu.nombre)} cumplió un mes de rutina</div>
+            <div class="muted">Mensaje listo: "Hola ${escapeHtml(alu.nombre)}, ¿cómo te venís sintiendo este mes con la rutina? Contame cómo andás de energía y sensaciones así lo ajustamos."</div>
+            <div class="alert-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-wa-mes="${alu.id}">Enviar mensaje por WhatsApp</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-ok-mes="${alu.id}">Marcar enviado</button>
+            </div>
+          `;
+          container.appendChild(box);
+        }
+      });
+
+      container.querySelectorAll("[data-wa-mes]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const alu = state.alumnos.find((a) => a.id === btn.dataset.waMes);
+          if (!alu) return;
+          const texto = `Hola ${alu.nombre}, ¿cómo te venís sintiendo este mes con la rutina de Blue Horse Gym? Contame cómo andás de energía, cargas o molestias así vemos si hace falta ajustar algo.`;
+          alu.ultimoRecordatorioMensual = Date.now();
+          saveState(`Envió control mensual a ${alu.nombre}`);
+          sendWhatsappMessage(alu.telefono, texto);
+          renderAlerts();
+        });
+      });
+
+      container.querySelectorAll("[data-ok-mes]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const alu = state.alumnos.find((a) => a.id === btn.dataset.okMes);
+          if (!alu) return;
+          alu.ultimoRecordatorioMensual = Date.now();
+          saveState(`Marcó control mensual de ${alu.nombre}`);
+          showToast("Control mensual registrado");
+          renderAlerts();
+        });
+      });
+
+      container.querySelectorAll("[data-wa-baja]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const alu = state.alumnos.find((a) => a.id === btn.dataset.waBaja);
+          if (!alu) return;
+          const texto = `Hola ${alu.nombre}, ¿cómo estás? Vimos que hace un tiempo no venís entrenando en Blue Horse Gym. Avisanos si vas a retomar o si querés que actualicemos tu plan.`;
+          sendWhatsappMessage(alu.telefono, texto);
+        });
+      });
+
+      container.querySelectorAll("[data-baja-alu]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const alu = state.alumnos.find((a) => a.id === btn.dataset.bajaAlu);
+          if (!alu) return;
+          if (!confirm(`¿Dar de baja a ${alu.nombre} por inactividad?`)) return;
+          state.alumnos = state.alumnos.filter((a) => a.id !== alu.id);
+          if (state.selectedAlumnoId === alu.id) {
+            state.selectedAlumnoId = state.alumnos[0]?.id || "";
+          }
+          saveState(`Dio de baja por inactividad a ${alu.nombre}`);
+          showToast("Alumno dado de baja");
+          renderAll();
+        });
+      });
+    }
+
+    function renderDaysBar(containerId) {
       const bar = document.getElementById(containerId);
       bar.innerHTML = "";
       for (let d = 1; d <= 6; d++) {
@@ -636,7 +963,6 @@
           resetExerciseForm();
           saveState();
           renderAll();
-          if (typeof onSelect === "function") onSelect(d);
         });
         bar.appendChild(btn);
       }
@@ -670,10 +996,14 @@
       document.getElementById("formEjercicioTitulo").textContent = "Agregar ejercicio a la rutina";
       document.getElementById("btnGuardarEjercicio").textContent = "Agregar ejercicio";
       document.getElementById("btnCancelarEdicion").style.display = "none";
+      document.getElementById("ejTipo").value = "fuerza";
+      toggleTipoEjercicioCampos();
       document.getElementById("ejNombre").value = "";
       document.getElementById("ejSeries").value = "3";
       document.getElementById("ejReps").value = "8-12";
       document.getElementById("ejDescanso").value = "90s";
+      document.getElementById("ejTiempo").value = "25 min";
+      document.getElementById("ejIntensidadAero").value = "";
       document.getElementById("ejEsfuerzo").value = "";
       document.getElementById("ejVideo").value = "";
     }
@@ -688,10 +1018,16 @@
       document.getElementById("btnGuardarEjercicio").textContent = "Guardar cambios";
       document.getElementById("btnCancelarEdicion").style.display = "inline-flex";
 
+      const tipo = ej.tipo === "aerobico" ? "aerobico" : "fuerza";
+      document.getElementById("ejTipo").value = tipo;
+      toggleTipoEjercicioCampos();
+
       document.getElementById("ejNombre").value = ej.nombre;
-      document.getElementById("ejSeries").value = ej.series;
-      document.getElementById("ejReps").value = ej.reps;
-      document.getElementById("ejDescanso").value = ej.descanso;
+      document.getElementById("ejSeries").value = ej.series || 3;
+      document.getElementById("ejReps").value = ej.reps || "8-12";
+      document.getElementById("ejDescanso").value = ej.descanso || "90s";
+      document.getElementById("ejTiempo").value = ej.tiempo || "25 min";
+      document.getElementById("ejIntensidadAero").value = ej.intensidad || "";
       document.getElementById("ejEsfuerzo").value = ej.esfuerzo || "";
       document.getElementById("ejVideo").value = ej.video || "";
       document.getElementById("ejNombre").focus();
@@ -699,6 +1035,9 @@
 
     function renderRutinasTab() {
       renderDaysBar("routineDaysBar");
+      if (!state.selectedAlumnoId && state.alumnos.length) {
+        state.selectedAlumnoId = state.alumnos[0].id;
+      }
       const dayData = ensureDayData(state.selectedAlumnoId, state.selectedDay);
       document.getElementById("routineDayNameInput").value = dayData.nombre;
 
@@ -706,28 +1045,27 @@
       listEl.innerHTML = "";
 
       if (!dayData.ejercicios.length) {
-        listEl.innerHTML = `<p class="muted">Todavía no hay ejercicios cargados en ${dayData.nombre}.</p>`;
+        listEl.innerHTML = `<p class="muted">Todavía no hay ejercicios cargados en ${escapeHtml(dayData.nombre)}.</p>`;
         return;
       }
 
       dayData.ejercicios.forEach((ej, index) => {
         const box = document.createElement("div");
         box.className = "exercise-item";
+        const isAero = ej.tipo === "aerobico";
 
-        const extra = [
-          `${ej.series} series`,
-          `${ej.reps}`,
-          `${ej.descanso}`,
-          ej.esfuerzo ? `${ej.esfuerzo}` : ""
-        ].filter(Boolean).join(" · ");
+        const extra = isAero
+          ? [`Tiempo: ${ej.tiempo || "20 min"}`, ej.intensidad || "", ej.esfuerzo || ""].filter(Boolean).join(" · ")
+          : [`${ej.series} series`, `${ej.reps}`, `${ej.descanso}`, ej.esfuerzo || ""].filter(Boolean).join(" · ");
 
         box.innerHTML = `
-          <div class="exercise-top">
-            <div>
-              <div class="exercise-title">${index + 1}. ${escapeHtml(ej.nombre)}</div>
-              <div class="exercise-meta">${escapeHtml(extra)}</div>
-              ${ej.video ? `<a class="video-link" href="${escapeAttr(ej.video)}" target="_blank" rel="noopener">Ver video de referencia</a>` : ""}
+          <div>
+            <div class="exercise-title">
+              ${index + 1}. ${escapeHtml(ej.nombre)}
+              <span class="badge-type ${isAero ? "badge-aerobico" : "badge-fuerza"}">${isAero ? "Aeróbico" : "Fuerza"}</span>
             </div>
+            <div class="exercise-meta">${escapeHtml(extra)}</div>
+            ${ej.video ? `<a class="video-link" href="${escapeAttr(ej.video)}" target="_blank" rel="noopener">Ver video de referencia</a>` : ""}
           </div>
           <div class="exercise-actions">
             <button type="button" class="btn btn-secondary btn-sm" data-move="up" data-id="${ej.id}" ${index === 0 ? "disabled" : ""}>↑ Subir</button>
@@ -748,6 +1086,7 @@
           const targetEj = dayData.ejercicios.find((x) => x.id === btn.dataset.del);
           dayData.ejercicios = dayData.ejercicios.filter((x) => x.id !== btn.dataset.del);
           if (state.editingExerciseId === btn.dataset.del) resetExerciseForm();
+          touchAlumnoActivity(state.selectedAlumnoId);
           saveState(`Eliminó "${targetEj ? targetEj.nombre : "ejercicio"}" del Día ${state.selectedDay}`);
           showToast("Ejercicio eliminado");
           renderAll();
@@ -782,40 +1121,74 @@
       container.innerHTML = "";
 
       if (!dayData.ejercicios.length) {
-        container.innerHTML = `<div class="card"><p class="muted">No hay ejercicios cargados en este día. Podés armarlos desde la pestaña <strong>Rutinas</strong>.</p></div>`;
+        container.innerHTML = `<div class="card"><p class="muted">No hay ejercicios cargados en este día. Podés armarlos desde <strong>Rutinas</strong>.</p></div>`;
         return;
       }
 
       dayData.ejercicios.forEach((ej, idx) => {
         const card = document.createElement("div");
         card.className = "card";
+        const isAero = ej.tipo === "aerobico";
 
-        const totalSeries = Math.max(1, Number(ej.series) || 3);
-        const doneMap = state.sesionCompletada[sessionKey][ej.id] || {};
+        if (isAero) {
+          const doneAero = Boolean(state.sesionCompletada[sessionKey][ej.id]?.aero);
+          card.innerHTML = `
+            <div class="exercise-title">
+              ${idx + 1}. ${escapeHtml(ej.nombre)}
+              <span class="badge-type badge-aerobico">Aeróbico</span>
+            </div>
+            <div class="exercise-meta">Tiempo: ${escapeHtml(ej.tiempo || "20 min")}${ej.intensidad ? ` · ${escapeHtml(ej.intensidad)}` : ""}${ej.esfuerzo ? ` · ${escapeHtml(ej.esfuerzo)}` : ""}</div>
+            ${ej.video ? `<a class="video-link" href="${escapeAttr(ej.video)}" target="_blank" rel="noopener">Ver video</a>` : ""}
+            <div class="set-pills">
+              <button type="button" class="set-pill ${doneAero ? "done" : ""}" data-aero-ej="${ej.id}">
+                ${doneAero ? "✓ Aeróbico completado" : `Completar ${escapeHtml(ej.tiempo || "20 min")}`}
+              </button>
+            </div>
+          `;
+        } else {
+          const totalSeries = Math.max(1, Number(ej.series) || 3);
+          const doneMap = state.sesionCompletada[sessionKey][ej.id] || {};
+          let pillsHtml = `<div class="set-pills">`;
+          for (let s = 1; s <= totalSeries; s++) {
+            const isDone = Boolean(doneMap[s]);
+            pillsHtml += `<button type="button" class="set-pill ${isDone ? "done" : ""}" data-ej="${ej.id}" data-set="${s}">${isDone ? "✓ " : ""}Serie ${s}</button>`;
+          }
+          pillsHtml += `</div>`;
 
-        let pillsHtml = `<div class="set-pills">`;
-        for (let s = 1; s <= totalSeries; s++) {
-          const isDone = Boolean(doneMap[s]);
-          pillsHtml += `<button type="button" class="set-pill ${isDone ? "done" : ""}" data-ej="${ej.id}" data-set="${s}">${isDone ? "✓ " : ""}Serie ${s}</button>`;
+          card.innerHTML = `
+            <div class="exercise-title">
+              ${idx + 1}. ${escapeHtml(ej.nombre)}
+              <span class="badge-type badge-fuerza">Fuerza</span>
+            </div>
+            <div class="exercise-meta">${totalSeries} series · ${escapeHtml(ej.reps)} reps · Descanso ${escapeHtml(ej.descanso)}${ej.esfuerzo ? ` · ${escapeHtml(ej.esfuerzo)}` : ""}</div>
+            ${ej.video ? `<a class="video-link" href="${escapeAttr(ej.video)}" target="_blank" rel="noopener">Ver video</a>` : ""}
+            ${pillsHtml}
+          `;
         }
-        pillsHtml += `</div>`;
 
-        card.innerHTML = `
-          <div class="exercise-title">${idx + 1}. ${escapeHtml(ej.nombre)}</div>
-          <div class="exercise-meta">${totalSeries} series · ${escapeHtml(ej.reps)} reps · Descanso ${escapeHtml(ej.descanso)}${ej.esfuerzo ? ` · ${escapeHtml(ej.esfuerzo)}` : ""}</div>
-          ${ej.video ? `<a class="video-link" href="${escapeAttr(ej.video)}" target="_blank" rel="noopener">Ver video</a>` : ""}
-          ${pillsHtml}
-        `;
         container.appendChild(card);
       });
 
-      container.querySelectorAll(".set-pill").forEach((pill) => {
+      container.querySelectorAll("[data-aero-ej]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ejId = btn.dataset.aeroEj;
+          const current = Boolean(state.sesionCompletada[sessionKey][ejId]?.aero);
+          if (!state.sesionCompletada[sessionKey][ejId]) state.sesionCompletada[sessionKey][ejId] = {};
+          state.sesionCompletada[sessionKey][ejId].aero = !current;
+          touchAlumnoActivity(state.selectedAlumnoId);
+          saveState();
+          renderEntrenarTab();
+        });
+      });
+
+      container.querySelectorAll(".set-pill[data-ej]").forEach((pill) => {
         pill.addEventListener("click", () => {
           const ejId = pill.dataset.ej;
           const setNum = pill.dataset.set;
           const current = Boolean(state.sesionCompletada[sessionKey][ejId]?.[setNum]);
           if (!state.sesionCompletada[sessionKey][ejId]) state.sesionCompletada[sessionKey][ejId] = {};
           state.sesionCompletada[sessionKey][ejId][setNum] = !current;
+          touchAlumnoActivity(state.selectedAlumnoId);
           saveState();
           renderEntrenarTab();
         });
@@ -823,29 +1196,23 @@
     }
 
     function renderAdminTab() {
-      const alumnosEl = document.getElementById("alumnosAdminList");
-      alumnosEl.innerHTML = "";
-      state.alumnos.forEach((a) => {
-        const row = document.createElement("div");
-        row.className = "list-row";
-        row.innerHTML = `
-          <span>${escapeHtml(a.nombre)}</span>
-          ${state.alumnos.length > 1 ? `<button type="button" class="btn btn-danger btn-sm" data-del-alu="${a.id}">Quitar</button>` : `<span class="muted">Principal</span>`}
-        `;
-        alumnosEl.appendChild(row);
+      const activeUser = getActiveUser();
+      document.getElementById("activeProfileName").textContent = activeUser
+        ? `${activeUser.nombre} (${activeUser.rol === "admin" ? "Admin" : "Profe"})`
+        : "Admin";
+
+      const userSel = document.getElementById("activeUserSelect");
+      userSel.innerHTML = "";
+      state.profes.forEach((p) => {
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = `${p.nombre} (${p.rol === "admin" ? "Administrador" : "Profe"})`;
+        if (p.id === state.activeUserId) opt.selected = true;
+        userSel.appendChild(opt);
       });
 
-      alumnosEl.querySelectorAll("[data-del-alu]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = btn.dataset.delAlu;
-          state.alumnos = state.alumnos.filter((x) => x.id !== id);
-          if (state.selectedAlumnoId === id) {
-            state.selectedAlumnoId = state.alumnos[0]?.id || "";
-          }
-          saveState("Quitó un alumno");
-          renderAll();
-        });
-      });
+      const adminMode = isAdmin();
+      document.getElementById("cardGestionProfes").style.display = adminMode ? "block" : "none";
 
       const profesEl = document.getElementById("profesAdminList");
       profesEl.innerHTML = "";
@@ -853,17 +1220,94 @@
         const row = document.createElement("div");
         row.className = "list-row";
         row.innerHTML = `
-          <span>${escapeHtml(p.nombre)}</span>
-          ${state.profes.length > 1 ? `<button type="button" class="btn btn-danger btn-sm" data-del-prof="${p.id}">Quitar</button>` : `<span class="muted">Admin</span>`}
+          <div>
+            <strong>${escapeHtml(p.nombre)}</strong>
+            <div class="muted">${p.rol === "admin" ? "Administrador" : "Profe / Coach"}</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-secondary btn-sm" data-edit-prof="${p.id}">Editar</button>
+            ${p.rol !== "admin" ? `<button type="button" class="btn btn-danger btn-sm" data-del-prof="${p.id}">Quitar</button>` : ""}
+          </div>
         `;
         profesEl.appendChild(row);
       });
 
+      profesEl.querySelectorAll("[data-edit-prof]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const prof = state.profes.find((x) => x.id === btn.dataset.editProf);
+          if (!prof) return;
+          const nuevoNombre = prompt("Editar nombre del profe:", prof.nombre);
+          if (nuevoNombre && nuevoNombre.trim()) {
+            prof.nombre = nuevoNombre.trim();
+            saveState(`Editó profe a "${prof.nombre}"`);
+            showToast("Profe actualizado");
+            renderAll();
+          }
+        });
+      });
+
       profesEl.querySelectorAll("[data-del-prof]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          state.profes = state.profes.filter((x) => x.id !== btn.dataset.delProf);
-          saveState("Actualizó lista de profes");
-          renderAdminTab();
+          const prof = state.profes.find((x) => x.id === btn.dataset.delProf);
+          if (!prof) return;
+          if (!confirm(`¿Quitar al profe ${prof.nombre}?`)) return;
+          state.profes = state.profes.filter((x) => x.id !== prof.id);
+          if (state.activeUserId === prof.id) {
+            state.activeUserId = state.profes[0]?.id || "admin-1";
+          }
+          saveState(`Quitó al profe ${prof.nombre}`);
+          renderAll();
+        });
+      });
+
+      const alumnosEl = document.getElementById("alumnosAdminList");
+      alumnosEl.innerHTML = "";
+      const now = Date.now();
+
+      state.alumnos.forEach((a) => {
+        const diasInactivo = Math.floor((now - (a.ultimaActividad || a.fechaInicio || now)) / DAY_MS);
+        const row = document.createElement("div");
+        row.className = "list-row";
+        row.innerHTML = `
+          <div>
+            <strong>${escapeHtml(a.nombre)}</strong>
+            <div class="muted">
+              ${a.telefono ? `Tel: ${escapeHtml(a.telefono)} · ` : ""}Último mov.: hace ${diasInactivo} día(s)
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" data-tel-alu="${a.id}">Tel</button>
+            ${state.alumnos.length > 1 ? `<button type="button" class="btn btn-danger btn-sm" data-del-alu="${a.id}">Baja</button>` : ""}
+          </div>
+        `;
+        alumnosEl.appendChild(row);
+      });
+
+      alumnosEl.querySelectorAll("[data-tel-alu]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const alu = state.alumnos.find((x) => x.id === btn.dataset.telAlu);
+          if (!alu) return;
+          const tel = prompt(`WhatsApp de ${alu.nombre} (ej: 5493411234567):`, alu.telefono || "");
+          if (tel !== null) {
+            alu.telefono = tel.trim();
+            saveState(`Actualizó WhatsApp de ${alu.nombre}`);
+            showToast("Teléfono guardado");
+            renderAdminTab();
+          }
+        });
+      });
+
+      alumnosEl.querySelectorAll("[data-del-alu]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const alu = state.alumnos.find((x) => x.id === btn.dataset.delAlu);
+          if (!alu) return;
+          if (!confirm(`¿Dar de baja a ${alu.nombre}?`)) return;
+          state.alumnos = state.alumnos.filter((x) => x.id !== alu.id);
+          if (state.selectedAlumnoId === alu.id) {
+            state.selectedAlumnoId = state.alumnos[0]?.id || "";
+          }
+          saveState(`Dio de baja a ${alu.nombre}`);
+          renderAll();
         });
       });
 
@@ -875,13 +1319,13 @@
       if (!logsEl) return;
       const logs = loadLogs();
       if (!logs.length) {
-        logsEl.innerHTML = `<p class="muted">Sin movimientos registrados todavía.</p>`;
+        logsEl.innerHTML = `<div class="muted" style="padding: 8px 0;">Sin movimientos registrados.</div>`;
         return;
       }
-      logsEl.innerHTML = logs.slice(0, 10).map((item) => `
-        <div class="list-row">
-          <span>${escapeHtml(item.texto)}</span>
-          <span class="muted" style="white-space:nowrap;">${escapeHtml(item.fecha)}</span>
+      logsEl.innerHTML = logs.map((item) => `
+        <div class="log-line">
+          <span class="log-text" title="${escapeHtml(item.texto)}">${escapeHtml(item.texto)}</span>
+          <span class="log-date">${escapeHtml(item.fecha)}</span>
         </div>
       `).join("");
     }
@@ -901,13 +1345,20 @@
     }
 
     function renderAll() {
+      renderAlerts();
       renderAlumnoSelects();
       renderEntrenarTab();
       renderRutinasTab();
       renderAdminTab();
     }
 
-    // Eventos de selección y edición
+    document.getElementById("activeUserSelect").addEventListener("change", (e) => {
+      state.activeUserId = e.target.value;
+      saveState();
+      renderAll();
+      showToast(`Perfil activo: ${getActiveUser()?.nombre || ""}`);
+    });
+
     document.getElementById("trainAlumnoSelect").addEventListener("change", (e) => {
       state.selectedAlumnoId = e.target.value;
       resetExerciseForm();
@@ -929,6 +1380,34 @@
       document.getElementById("trainDayTitle").textContent = dayData.nombre || `Día ${state.selectedDay}`;
     });
 
+    document.getElementById("btnEnviarRutinaWhatsapp").addEventListener("click", () => {
+      const alu = state.alumnos.find((a) => a.id === state.selectedAlumnoId);
+      if (!alu) return;
+      const msg = buildRoutineShareText(alu, state.selectedDay);
+      touchAlumnoActivity(alu.id);
+      saveState(`Envió rutina Día ${state.selectedDay} a ${alu.nombre}`);
+      sendWhatsappMessage(alu.telefono, msg);
+    });
+
+    document.getElementById("btnShareTrainWhatsapp").addEventListener("click", () => {
+      const alu = state.alumnos.find((a) => a.id === state.selectedAlumnoId);
+      if (!alu) return;
+      const msg = buildRoutineShareText(alu, state.selectedDay);
+      sendWhatsappMessage(alu.telefono, msg);
+    });
+
+    document.getElementById("btnCopiarRutinaTexto").addEventListener("click", async () => {
+      const alu = state.alumnos.find((a) => a.id === state.selectedAlumnoId);
+      if (!alu) return;
+      const msg = buildRoutineShareText(alu, state.selectedDay);
+      try {
+        await navigator.clipboard.writeText(msg);
+        showToast("Rutina copiada para pegar");
+      } catch {
+        showToast("No se pudo copiar automático");
+      }
+    });
+
     document.getElementById("btnCopiarRutina").addEventListener("click", () => {
       const sourceId = document.getElementById("copyFromAlumnoSelect").value;
       if (!sourceId) return;
@@ -941,7 +1420,7 @@
       }
 
       if (targetDay.ejercicios.length > 0) {
-        const ok = confirm(`El Día ${state.selectedDay} ya tiene ${targetDay.ejercicios.length} ejercicio(s). ¿Querés reemplazarlos por la rutina copiada?`);
+        const ok = confirm(`El Día ${state.selectedDay} ya tiene ${targetDay.ejercicios.length} ejercicio(s). ¿Querés reemplazarlos?`);
         if (!ok) return;
       }
 
@@ -951,6 +1430,7 @@
         id: "ej-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6)
       }));
 
+      touchAlumnoActivity(state.selectedAlumnoId);
       const sourceName = state.alumnos.find((a) => a.id === sourceId)?.nombre || "otro alumno";
       saveState(`Copió Día ${state.selectedDay} desde ${sourceName}`);
       showToast("Rutina copiada");
@@ -964,9 +1444,12 @@
         return;
       }
 
+      const tipo = document.getElementById("ejTipo").value;
       const series = Math.max(1, Number(document.getElementById("ejSeries").value) || 3);
       const reps = document.getElementById("ejReps").value.trim() || "8-12";
       const descanso = document.getElementById("ejDescanso").value.trim() || "90s";
+      const tiempo = document.getElementById("ejTiempo").value.trim() || "25 min";
+      const intensidad = document.getElementById("ejIntensidadAero").value.trim();
       const esfuerzo = document.getElementById("ejEsfuerzo").value.trim();
       const video = document.getElementById("ejVideo").value.trim();
 
@@ -975,12 +1458,16 @@
       if (state.editingExerciseId) {
         const existing = dayData.ejercicios.find((x) => x.id === state.editingExerciseId);
         if (existing) {
+          existing.tipo = tipo;
           existing.nombre = nombre;
           existing.series = series;
           existing.reps = reps;
           existing.descanso = descanso;
+          existing.tiempo = tiempo;
+          existing.intensidad = intensidad;
           existing.esfuerzo = esfuerzo;
           existing.video = video;
+          touchAlumnoActivity(state.selectedAlumnoId);
           saveState(`Editó "${nombre}" en Día ${state.selectedDay}`);
           showToast("Ejercicio actualizado");
         }
@@ -988,16 +1475,21 @@
       } else {
         dayData.ejercicios.push({
           id: "ej-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+          tipo,
           nombre,
           series,
           reps,
           descanso,
+          tiempo,
+          intensidad,
           esfuerzo,
           video
         });
-        saveState(`Agregó "${nombre}" en Día ${state.selectedDay}`);
+        touchAlumnoActivity(state.selectedAlumnoId);
+        saveState(`Agregó "${nombre}" (${tipo}) en Día ${state.selectedDay}`);
         showToast("Ejercicio agregado");
         document.getElementById("ejNombre").value = "";
+        document.getElementById("ejIntensidadAero").value = "";
         document.getElementById("ejEsfuerzo").value = "";
         document.getElementById("ejVideo").value = "";
       }
@@ -1011,35 +1503,61 @@
     });
 
     document.getElementById("btnGuardarSesion").addEventListener("click", () => {
-      const alumnoNombre = state.alumnos.find((a) => a.id === state.selectedAlumnoId)?.nombre || "Alumno";
-      saveState(`Guardó sesión de ${alumnoNombre} (Día ${state.selectedDay})`);
+      const alu = state.alumnos.find((a) => a.id === state.selectedAlumnoId);
+      if (alu) touchAlumnoActivity(alu.id);
+      saveState(`Guardó sesión de ${alu ? alu.nombre : "Alumno"} (Día ${state.selectedDay})`);
       showToast("Sesión guardada");
+      renderAll();
     });
 
     document.getElementById("btnAgregarAlumno").addEventListener("click", () => {
-      const input = document.getElementById("nuevoAlumnoNombre");
-      const nombre = input.value.trim();
-      if (!nombre) return;
-      const nuevo = { id: "alu-" + Date.now(), nombre };
+      const inputNombre = document.getElementById("nuevoAlumnoNombre");
+      const inputTel = document.getElementById("nuevoAlumnoTel");
+      const nombre = inputNombre.value.trim();
+      if (!nombre) {
+        showToast("Escribí el nombre del alumno");
+        return;
+      }
+
+      const nuevo = {
+        id: "alu-" + Date.now(),
+        nombre,
+        telefono: inputTel.value.trim(),
+        profeId: state.activeUserId,
+        fechaInicio: Date.now(),
+        ultimaActividad: Date.now(),
+        ultimoRecordatorioMensual: 0
+      };
+
       state.alumnos.push(nuevo);
       state.selectedAlumnoId = nuevo.id;
-      input.value = "";
+      inputNombre.value = "";
+      inputTel.value = "";
       saveState(`Agregó alumno "${nombre}"`);
       showToast("Alumno agregado");
       renderAll();
     });
 
     document.getElementById("btnAgregarProfe").addEventListener("click", () => {
+      if (!isAdmin()) return;
       const input = document.getElementById("nuevoProfeNombre");
       const nombre = input.value.trim();
       if (!nombre) return;
-      state.profes.push({ id: "prof-" + Date.now(), nombre });
+      state.profes.push({ id: "prof-" + Date.now(), nombre, rol: "profe" });
       input.value = "";
       saveState(`Agregó profe "${nombre}"`);
       showToast("Profe agregado");
-      renderAdminTab();
+      renderAll();
     });
 
+    document.getElementById("btnVaciarLogs").addEventListener("click", () => {
+      if (!confirm("¿Querés vaciar el historial de actividad reciente?")) return;
+      localStorage.removeItem(STORAGE_KEYS.logs);
+      renderLogs();
+      showToast("Actividad vaciada");
+    });
+
+    toggleTipoEjercicioCampos();
     renderAll();
   </script>
 </body>
