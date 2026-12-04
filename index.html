@@ -299,4 +299,44 @@ function chart(n){const m=sess(n),p=Object.keys(m).sort().map(k=>{const a=m[k].m
  if(p.length<2)return '<div class="mu">Necesitás registros de al menos 2 días distintos para ver tu evolución.</div>';
  const W=300,H=110,pd=24,mn=Math.min(...p.map(x=>x.v)),mx=Math.max(...p.map(x=>x.v)),r=mx-mn||1,t0=p[0].t,t1=p[p.length-1].t,tr=t1-t0||1,X=t=>pd+(W-2*pd)*(t-t0)/tr,Y=v=>H-pd-(H-2*pd)*(v-mn)/r,f=t=>new Date(t).toLocaleDateString("es-AR");
  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Evolución de tus kilos"><polyline points="${p.map(x=>X(x.t).toFixed(1)+","+Y(x.v).toFixed(1)).join(" ")}" fill="none" style="stroke:var(--ac)" stroke-width="2.5"/>${p.map(x=>`<circle cx="${X(x.t).toFixed(1)}" cy="${Y(x.v).toFixed(1)}" r="3.5" style="fill:var(--ac)"/>`).join("")}<text x="4" y="${Y(mx)+4}" font-size="10" style="fill:var(--mu)">${mx}</text><text x="4" y="${Y(mn)+4}" font-size="10" style="fill:var(--mu)">${mn}</text><text x="${pd}" y="${H-6}" font-size="10" style="fill:var(--mu)">${f(t0)}</text><text x="${W-pd}" y="${H-6}" font-size="10" text-anchor="end" style="fill:var(--mu)">${f(t1)}</text></svg><div class="mu">Peso más alto de cada día</div>`}
-const recent=n=>{const r=logs.filter(l=>l.n===n&&Date.now()-l.t<DAY);return r.length?'<div class="mu" style="margin-top:8px">Cargados en las últimas 24 h (podés borrar si te equivocaste):</div>'+r.map(l=>`<div class="row" style="justify-content:space-between;margin:2px 0"><span class="mu">${new Date(l.t).toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"})} · ${esc(l.kg||"-")} kg × ${esc(l.reps||"-")}</span><button class="x" data-dl="${esc(l.id)}" style="padding:2px 10px;margin:0" aria-label="Borrar registro">🗑</
+const recent=n=>{const r=logs.filter(l=>l.n===n&&Date.now()-l.t<DAY);return r.length?'<div class="mu" style="margin-top:8px">Cargados en las últimas 24 h (podés borrar si te equivocaste):</div>'+r.map(l=>`<div class="row" style="justify-content:space-between;margin:2px 0"><span class="mu">${new Date(l.t).toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"})} · ${esc(l.kg||"-")} kg × ${esc(l.reps||"-")}</span><button class="x" data-dl="${esc(l.id)}" style="padding:2px 10px;margin:0" aria-label="Borrar registro">🗑</button></div>`).join(""):""};
+function paintG(){app.querySelectorAll("[data-gr]").forEach(el=>{const k=el.dataset.gr,[i,j]=k.split("-"),x=cur.days&&cur.days[i]&&cur.days[i].ex[j];el.style.display=G[k]?"":"none";if(G[k]&&x)el.innerHTML=chart(x.n)+recent(x.n)})}
+function sm(){const d=cur.days&&cur.days[selDay];if(!d||!$("#sm"))return;const done=ld(),n=d.ex.filter((_,j)=>done[selDay+"-"+j]).length;
+ $("#sm").textContent="Hechos hoy: "+n+" de "+d.ex.length;$("#pbi").style.width=(d.ex.length?n/d.ex.length*100:0)+"%";
+ app.querySelectorAll("[data-dy]").forEach(b=>{const i=+b.dataset.dy,dd=cur.days[i];b.textContent=dd.t+(dd.ex.length&&dd.ex.every((_,j)=>done[i+"-"+j])?" ✓":"")})}
+const inst=()=>{try{if(localStorage.getItem("bh:inst"))return""}catch(e){}
+ if(isCoach(auth.currentUser)||matchMedia("(display-mode: standalone)").matches||navigator.standalone)return"";
+ const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),web=/FBAN|FBAV|Instagram|WhatsApp|; wv\)/i.test(ua)||(ios&&!/Safari/.test(ua));
+ return `<div class="cd" style="border-style:dashed"><b>📲 Guardá tu rutina en la pantalla de inicio</b><div class="mu" style="margin:4px 0 8px">${web?"Abrí este link en "+(ios?"Safari":"Chrome")+" (menú ⋮ → Abrir en el navegador) y después ":""}${ios?"tocá Compartir ⬆ y elegí «Agregar a inicio».":"tocá ⋮ (arriba a la derecha) y elegí «Agregar a la pantalla de inicio»."}</div><button class="s" data-inst="1">Listo, ya está</button></div>`};
+function cview(ref){const done=ld();
+ if(selDay<0){try{selDay=+(localStorage.getItem("bh:day:"+cur.id)||0)}catch(e){selDay=0}}
+ if(!cur.days[selDay])selDay=0;
+ const i=selDay,d=cur.days[i]||{t:"",ex:[]};
+ app.innerHTML=hdr("¡Hola "+esc(fn(cur))+"!","Profe: "+esc(cur.profNombre||""))+`<p class="mu">${esc(cur.objetivo||"")}</p>${inst()}
+ <div class="dys">${cur.days.map((x,k)=>`<button class="${k===i?"":"s"}" data-dy="${k}">${esc(x.t)}</button>`).join("")}</div>
+ <div class="cd"><b>${esc(d.t)}</b><div class="mu" id="sm"></div><div class="pb"><i id="pbi"></i></div>
+ ${d.ex.map((x,j)=>{const k=i+"-"+j;return `<div class="ex2${done[k]?" done":""}"><b class="nm">${esc(x.n)}</b> <span class="mu">${esc(x.s)} × ${esc(x.r)}${x.p?" · Pausa "+esc(x.p):""}</span>
+  <div class="mu" data-last="${k}"></div>
+  <label class="ok"><input type="checkbox" data-ck="${k}"${done[k]?" checked":""}> Hecho</label>
+  <div class="row"><input type="number" inputmode="decimal" placeholder="kg" id="k${k}"><input type="number" inputmode="numeric" placeholder="reps" id="r${k}"><button data-sv="${k}">Guardar</button></div>
+  <div class="row" style="margin-top:6px"><button class="s" data-g="${k}">📈 Mi evolución</button><a class="bt s" target="_blank" rel="noopener" href="${esc(vid(x))}">▶ Cómo se hace</a></div>
+  <div data-gr="${k}" style="display:none"></div></div>`}).join("")||'<p class="mu">Este día todavía no tiene ejercicios.</p>'}</div>
+ <div class="cd"><b>Chat con tu profe</b><div id="ch"></div><div class="row"><input id="mt" placeholder="Escribí un mensaje"><button id="ms">Enviar</button></div></div>`;
+ paintLast();paintM("c");sm();
+ app.onchange=e=>{const t=e.target,k=t.dataset.ck;if(!k)return;const o=ld();o[k]=t.checked;sd(o);t.closest(".ex2").classList.toggle("done",t.checked);sm()};
+ app.onclick=async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  try{
+  if(d.inst){try{localStorage.setItem("bh:inst","1")}catch(x){}b.closest(".cd").remove();return}
+  if(d.dl){if(delArm!=="dl"+d.dl){delArm="dl"+d.dl;b.textContent="¿Borrar?";return}delArm=null;await ref.collection("logs").doc(d.dl).delete();toast("Registro borrado");return}
+  if(d.dy!==undefined){selDay=+d.dy;try{localStorage.setItem("bh:day:"+cur.id,selDay)}catch(x){}return cview(ref)}
+  if(d.g){G[d.g]=!G[d.g];return paintG()}
+  if(d.sv){const[i,j]=d.sv.split("-"),k=$("#k"+d.sv).value,r=$("#r"+d.sv).value;if(!k&&!r)return;
+   const nm=cur.days[i].ex[j].n;if(logs.some(l=>l.n===nm&&String(l.kg)===String(k)&&String(l.reps)===String(r)&&Date.now()-l.t<30000))return toast("Ese registro ya está cargado.");if(b.dataset.busy)return;b.dataset.busy=1;try{await ref.collection("logs").add({n:nm,kg:k,reps:r,t:Date.now()})}finally{delete b.dataset.busy}$("#k"+d.sv).value=$("#r"+d.sv).value="";toast("✔ Guardado")}
+  if(b.id==="ms"){const v=$("#mt").value.trim();if(v){$("#mt").value="";await ref.collection("msgs").add({from:"c",tx:v,t:Date.now()});ref.update({ultMsgC:Date.now()}).catch(()=>{})}}
+  }catch(err){toast(err.code==="permission-denied"?"Solo se pueden borrar registros de las últimas 24 horas.":"Error: "+err.message)}}}
+function paintLast(){app.querySelectorAll("[data-last]").forEach(el=>{const[i,j]=el.dataset.last.split("-"),x=cur.days&&cur.days[i]&&cur.days[i].ex[j];if(!x){el.textContent="";return}
+ const m=sess(x.n),td=dkey(Date.now()),pv=Object.keys(m).sort().filter(k=>k<td).pop(),h=[];
+ if(m[td])h.push("Hoy: "+sets(m[td]));
+ if(pv)h.push("Última vez ("+new Date(m[pv][0].t).toLocaleDateString("es-AR",{day:"numeric",month:"numeric"})+"): "+sets(m[pv]));
+ el.innerHTML=h.map(esc).join("<br>")});paintG()}
+</script></body></html>
