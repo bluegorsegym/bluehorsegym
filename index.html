@@ -166,20 +166,36 @@ function profsView(){rst();let ps=[],cx=[],calc=0;
   }catch(err){toast(tr(err))}}}
 
 const TP={
-P:[["Sentadilla","8-10","90s",1],["Prensa 45°","10-12","90s",1],["Zancadas caminando","10 c/pierna","60s",0],["Hip thrust","10-12","90s",1],["Abducción en máquina","15","45s",0],["Elevación de talones","15","45s",0]],
-P2:[["Peso muerto rumano","8-10","90s",1],["Hip thrust","10-12","90s",1],["Curl femoral","12","60s",0],["Patada de glúteo en polea","12 c/pierna","45s",0],["Puente de glúteos unilateral","12 c/pierna","45s",0],["Abducción con banda","15-20","45s",0]],
-P3:[["Sentadilla búlgara","8-10 c/pierna","90s",1],["Puente de glúteos","12-15","60s",0],["Extensión de cadera en polea","12 c/pierna","60s",0],["Abducción en máquina","15-20","45s",0],["Plancha","30-45 s","45s",0]],
-S:[["Press de pecho","8-10","90s",1],["Remo con mancuerna","10 c/brazo","60s",1],["Press de hombros","10","60s",0],["Jalón al pecho","10-12","60s",0],["Curl de bíceps","12","45s",0],["Extensión de tríceps","12","45s",0]],
-E:[["Jalón al pecho","8-10","90s",1],["Remo en polea sentado","10-12","60s",1],["Remo con mancuerna","10 c/brazo","60s",0],["Face pull","12-15","45s",0],["Hiperextensión","12","60s",0],["Curl de bíceps","12","45s",0]],
-C:[["Plancha","30-45 s","45s",0],["Bird-dog","10 c/lado","45s",0],["Dead bug","10 c/lado","45s",0],["Plancha lateral","20-30 s c/lado","45s",0],["Movilidad de cadera","8 c/lado","30s",0]],
-F:[["Sentadilla goblet","10","90s",1],["Press de pecho","10","90s",1],["Remo en polea sentado","10-12","60s",1],["Peso muerto rumano","10","90s",0],["Press de hombros","10","60s",0],["Plancha","30-45 s","45s",0]]};
+P:[["Prensa 45°","10-12","90s",1],["Hack squat","8-10","90s",1],["Sillón de cuádriceps","12-15","60s",0],["Hip thrust","10-12","90s",1],["Zancadas con mancuernas","10 c/pierna","60s",0],["Abducción en máquina","15","45s",0],["Gemelo sentado","15","45s",0]],
+P2:[["Peso muerto rumano con mancuernas","8-10","90s",1],["Hip thrust","10-12","90s",1],["Camilla femoral","12","60s",0],["Sillón femoral","12-15","60s",0],["Patada de glúteo en polea","12 c/pierna","45s",0],["Abducción en máquina","15-20","45s",0]],
+P3:[["Sentadilla búlgara con mancuernas","8-10 c/pierna","90s",1],["Prensa 45°","10-12","90s",0],["Extensión de cadera en polea","12 c/pierna","45s",0],["Abducción en máquina","15-20","45s",0],["Gemelo sentado","15-20","45s",0],["Plancha","30-45 s","45s",0]],
+S:[["Press de pecho en máquina","8-10","90s",1],["Press inclinado con mancuernas","10-12","75s",1],["Remo en máquina o polea","10-12","75s",1],["Jalón al pecho en polea","10-12","75s",0],["Press de hombros con mancuernas","10","60s",0],["Curl de bíceps en polea o mancuernas","12","45s",0],["Extensión de tríceps en polea","12","45s",0]],
+E:[["Jalón al pecho en polea","8-10","90s",1],["Remo en polea baja sentado","10-12","75s",1],["Remo con mancuerna","10 c/brazo","60s",0],["Pullover en polea alta","12-15","60s",0],["Face pull en polea","12-15","45s",0],["Curl de bíceps en polea","12","45s",0],["Curl martillo con mancuernas","12","45s",0]],
+C:[["Plancha","30-45 s","45s",0],["Bird-dog","10 c/lado","45s",0],["Dead bug","10 c/lado","45s",0],["Plancha lateral","20-30 s c/lado","45s",0],["Crunch en polea alta","12-15","45s",0],["Movilidad de cadera","8 c/lado","30s",0]],
+F:[["Prensa 45°","10","90s",1],["Press de pecho en máquina","10","75s",1],["Remo en polea baja sentado","10-12","75s",1],["Peso muerto rumano con mancuernas","10","75s",0],["Press de hombros con mancuernas","10","60s",0],["Jalón al pecho en polea","10-12","60s",0],["Plancha","30-45 s","45s",0]]};
 const NM={P:"Piernas",P2:"Glúteo e isquios",P3:"Glúteo y core",S:"Superior",E:"Espalda",C:"Core",F:"Cuerpo completo"};
 const PLAN={g:{2:"P S",3:"P S P2",4:"P S P2 E",5:"P S P2 E P3",6:"P S P2 E P3 C"},e:{2:"E P",3:"E P S",4:"E P E P2",5:"E P S P2 C",6:"E P S P2 E C"},s:{2:"S P",3:"S P E",4:"S P E P2",5:"S P E P2 C",6:"S P E P2 S C"},f:{2:"F F",3:"F F F",4:"P S P2 E",5:"P S P2 E F",6:"P S P2 E F C"}};
-const LUM={"Prensa 45°":"Prensa 45° (rango corto)","Sentadilla":"Prensa 45° (rango corto)","Sentadilla goblet":"Prensa 45° (rango corto)","Sentadilla búlgara":"Puente de glúteos","Peso muerto rumano":"Puente de glúteos","Hip thrust":"Puente de glúteos","Hiperextensión":"Bird-dog","Remo con mancuerna":"Remo en polea sentado (apoyado)","Press de hombros":"Elevación lateral liviana","Zancadas caminando":"Step-up bajo"};
-const KNE={"Sentadilla":"Prensa 45° (rango corto, sin dolor)","Sentadilla goblet":"Prensa 45° (rango corto, sin dolor)","Prensa 45°":"Prensa 45° (rango corto, sin dolor)","Sentadilla búlgara":"Hip thrust","Zancadas caminando":"Puente de glúteos"};
-function gen(dd,ob,nv,li){const mp=li==="l"?LUM:li==="r"?KNE:{};
+const LUM={"Prensa 45°":"Prensa 45° (rango corto)","Hack squat":"Prensa 45° (rango corto)","Sentadilla búlgara con mancuernas":"Puente de glúteos","Peso muerto rumano con mancuernas":"Camilla femoral (sin forzar lumbar)","Hip thrust":"Puente de glúteos","Remo con mancuerna":"Remo en polea baja sentado (apoyado)","Press de hombros con mancuernas":"Elevación lateral en máquina o mancuernas","Zancadas con mancuernas":"Step-up bajo"};
+const KNE={"Hack squat":"Prensa 45° (rango corto, sin dolor)","Prensa 45°":"Prensa 45° (rango corto, sin dolor)","Sillón de cuádriceps":"Sillón de cuádriceps (rango corto, sin dolor)","Sentadilla búlgara con mancuernas":"Hip thrust","Zancadas con mancuernas":"Puente de glúteos"};
+const ADV_R={
+g:{2:"8-10",3:"8-12",4:"8-12",5:"8-12",6:"10-12"},
+e:{2:"8-10",3:"8-12",4:"8-12",5:"8-12",6:"10-12"},
+s:{2:"8-10",3:"8-12",4:"8-12",5:"8-12",6:"10-12"},
+f:{2:"8-10",3:"8-10",4:"8-12",5:"8-12",6:"10-12"}
+};
+const ADV_P={
+g:{2:"90s",3:"90s",4:"75s",5:"75s",6:"60s"},
+e:{2:"90s",3:"90s",4:"75s",5:"75s",6:"60s"},
+s:{2:"90s",3:"90s",4:"75s",5:"75s",6:"60s"},
+f:{2:"90s",3:"90s",4:"75s",5:"75s",6:"60s"}
+};
+function gen(dd,ob,nv,li){const mp=li==="l"?LUM:li==="r"?KNE:{},adv=nv===2,cap=nv===0?5:adv?7:6;
  return PLAN[ob][dd].split(" ").map((tp,i)=>{const seen={},ex=[];
-  for(const[n0,r,p,m]of TP[tp]){const n=mp[n0]||n0;if(seen[n])continue;seen[n]=1;ex.push({n,s:String(m&&nv?4:3),r,p,v:"",k:"f"});if(ex.length>=(nv?6:5))break}
+  for(const[n0,r0,p0,m]of TP[tp]){const n=mp[n0]||n0;if(seen[n])continue;seen[n]=1;
+   const s=adv?(m?4:3):(m&&nv?4:3);
+   const r=adv?(ADV_R[ob][dd]||r0):r0;
+   const p=adv?(ADV_P[ob][dd]||p0):p0;
+   ex.push({n,s:String(s),r,p,v:"",k:"f"});if(ex.length>=cap)break}
   return{t:"Día "+(i+1)+" · "+NM[tp],ex}})}
 function parse(tx){const days=[];let d=null;const nd=t=>{d={t,ex:[]};days.push(d)};
  for(let l of String(tx).split("\n")){
@@ -200,7 +216,7 @@ const putT=async(nm,days)=>{const ex=MYT.find(x=>String(x.nombre).toLowerCase()=
 const arpHtml=()=>`<div class="cd"><b>✨ Armar rutina</b><div class="mu">Es una rutina base: revisala y editala antes de enviarla. Con lesiones (disco, menisco), pedí la indicación del médico o kinesiólogo.</div>
  <label>Días por semana</label><select id="aw_d">${[2,3,4,5,6].map(n=>`<option${n===3?" selected":""}>${n}</option>`).join("")}</select>
  <label>Objetivo</label><select id="aw_o"><option value="g">Glúteos y piernas</option><option value="e">Espalda</option><option value="s">Tren superior</option><option value="f">Cuerpo completo</option></select>
- <label>Nivel</label><select id="aw_n"><option value="0">Principiante</option><option value="1">Intermedio</option></select>
+ <label>Nivel</label><select id="aw_n"><option value="0">Principiante</option><option value="1">Intermedio</option><option value="2">Avanzado</option></select>
  <label>Limitación</label><select id="aw_l"><option value="">Ninguna</option><option value="l">Columna lumbar (disco)</option><option value="r">Rodilla (menisco)</option></select>
  <button id="aw_g">Armar con plantilla</button>
  <label style="display:block;margin-top:10px">O pegá una rutina (de Claude u otro chat)</label><textarea id="aw_t" rows="6" placeholder="Día 1 - Piernas&#10;Sentadilla | 4 | 10 | 60s"></textarea>
@@ -317,7 +333,7 @@ function cview(ref){const done=ld();
  app.innerHTML=hdr("¡Hola "+esc(fn(cur))+"!","Profe: "+esc(cur.profNombre||""))+`<p class="mu">${esc(cur.objetivo||"")}</p>${inst()}
  <div class="dys">${cur.days.map((x,k)=>`<button class="${k===i?"":"s"}" data-dy="${k}">${esc(x.t)}</button>`).join("")}</div>
  <div class="cd"><b>${esc(d.t)}</b><div class="mu" id="sm"></div><div class="pb"><i id="pbi"></i></div>
- ${d.ex.map((x,j)=>{const k=i+"-"+j,a=x.k==="a",sg=v=>/^\d+$/.test(String(v).trim())?esc(v)+" s":esc(v);return `<div class="ex2${done[k]?" done":""}"><b class="nm">${esc(x.n)}</b>${a?'<span class="tg g">🏃 Aeróbico</span>':""} <span class="mu">${a?esc(x.s)+" series × "+sg(x.r)+(x.p?" · Pausa "+sg(x.p):""):esc(x.s)+" × "+esc(x.r)+(x.p?" · Pausa "+esc(x.p):"")}</span>
+ ${d.ex.map((x,j)=>{const k=i+"-"+j,a=x.k==="a",sg=v=>/^\d+$/.test(String(v).trim())?esc(v)+" s":esc(v);return `<div class="ex2${done[k]?" done":""}"><b class="nm">${esc(x.n)}</b>${a?'<span class="tg g">🏃 Aeróbico</span>':""} <span class="mu">${a?esc(x.s)+" series × "+sg(x.r)+(x.p?" · Pausa "+sg(x.p):""):esc(x.s)+" × "+esc(x.r)+(x.p?" · Pausa "+sg(x.p):"")}</span>
   ${a?"":`<div class="mu" data-last="${k}"></div>`}
   <label class="ok"><input type="checkbox" data-ck="${k}"${done[k]?" checked":""}> Hecho</label>
   ${a?"":`<div class="row"><input type="number" inputmode="decimal" placeholder="kg" id="k${k}"><input type="number" inputmode="numeric" placeholder="reps" id="r${k}"><button data-sv="${k}">Guardar</button></div>`}
